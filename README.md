@@ -4,7 +4,7 @@
 
 ## Возможности
 
-- Обработка PDF файлов и изображений (JPG, PNG и др.)
+- Обработка PDF, RTF файлов и изображений (JPG, PNG и др.)
 - Извлечение реквизитов:
   - ИНН (10 или 12 цифр)
   - ОГРН (13 цифр) / ОГРНИП (15 цифр)
@@ -46,6 +46,9 @@ brew install tesseract tesseract-lang
 ```bash
 # Обработать PDF файл
 python main.py invoice.pdf
+
+# Обработать RTF файл
+python main.py invoice.rtf
 
 # Обработать изображение
 python main.py invoice.jpg
@@ -106,6 +109,7 @@ invoice_extractor/
 ├── models.py            # Модели данных (InvoiceData, CompanyDetails)
 ├── patterns.py          # Регулярные выражения для реквизитов
 ├── pdf_reader.py        # Извлечение текста из PDF
+├── rtf_reader.py        # Извлечение текста из RTF
 └── image_reader.py      # OCR для изображений
 
 main.py                  # CLI интерфейс
@@ -116,6 +120,7 @@ README.md               # Документация
 ## Поддерживаемые форматы
 
 - **PDF**: `.pdf`
+- **RTF**: `.rtf`
 - **Изображения**: `.jpg`, `.jpeg`, `.png`, `.bmp`, `.tiff`, `.tif`, `.gif`
 
 ## Параметры командной строки

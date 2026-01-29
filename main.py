@@ -81,18 +81,19 @@ def format_output(invoices: List[InvoiceData], format_type: str) -> str:
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Извлечение реквизитов из счетов (PDF, JPG)',
+        description='Извлечение реквизитов из счетов (PDF, RTF, JPG)',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Примеры использования:
   %(prog)s invoice.pdf                    # Обработать PDF файл
+  %(prog)s invoice.rtf                    # Обработать RTF файл
   %(prog)s invoice.jpg                    # Обработать изображение
   %(prog)s ./invoices/                    # Обработать все файлы в папке
   %(prog)s ./invoices/ -r                 # Рекурсивно обработать папку
   %(prog)s invoice.pdf -o result.json     # Сохранить результат в файл
   %(prog)s invoice.pdf -f json            # Вывод в формате JSON
 
-Поддерживаемые форматы: PDF, JPG, JPEG, PNG, BMP, TIFF, GIF
+Поддерживаемые форматы: PDF, RTF, JPG, JPEG, PNG, BMP, TIFF, GIF
 
 Извлекаемые реквизиты:
   - ИНН (10 или 12 цифр)
