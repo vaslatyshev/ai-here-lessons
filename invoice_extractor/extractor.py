@@ -6,6 +6,7 @@ import logging
 
 from .models import InvoiceData, CompanyDetails
 from .pdf_reader import extract_text_from_pdf, extract_text_from_pdf_bytes
+from .rtf_reader import extract_text_from_rtf, extract_text_from_rtf_bytes
 from .image_reader import (
     extract_text_from_image,
     extract_text_from_image_bytes,
@@ -31,11 +32,11 @@ class InvoiceExtractor:
     """
     Класс для извлечения реквизитов из счетов.
 
-    Поддерживает форматы: PDF, JPG, JPEG, PNG и другие изображения.
+    Поддерживает форматы: PDF, RTF, JPG, JPEG, PNG и другие изображения.
     Извлекает: ИНН, ОГРН, расчётный счёт, корреспондентский счёт, БИК.
     """
 
-    SUPPORTED_EXTENSIONS = {'.pdf'} | SUPPORTED_IMAGE_EXTENSIONS
+    SUPPORTED_EXTENSIONS = {'.pdf', '.rtf'} | SUPPORTED_IMAGE_EXTENSIONS
 
     def __init__(self, validate: bool = True, ocr_lang: str = 'rus+eng'):
         """
@@ -77,6 +78,8 @@ class InvoiceExtractor:
         # Извлекаем текст в зависимости от формата
         if ext == '.pdf':
             text = extract_text_from_pdf(file_path)
+        elif ext == '.rtf':
+            text = extract_text_from_rtf(file_path)
         else:
             text = extract_text_from_image(file_path, lang=self.ocr_lang)
 
@@ -106,6 +109,8 @@ class InvoiceExtractor:
 
         if file_type == 'pdf' or ext == '.pdf':
             text = extract_text_from_pdf_bytes(data)
+        elif file_type == 'rtf' or ext == '.rtf':
+            text = extract_text_from_rtf_bytes(data)
         elif file_type == 'image' or ext in SUPPORTED_IMAGE_EXTENSIONS:
             text = extract_text_from_image_bytes(data, lang=self.ocr_lang)
         else:
